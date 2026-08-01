@@ -1,6 +1,6 @@
-from django.urls import path
+from django.urls import include, path
 
 urlpatterns = [
-    # Add user_auth endpoints here
+    path("auth/", include("djoser.urls")),
+    path("auth/", include("djoser.urls.authtoken")),
 ]
-
