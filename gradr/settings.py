@@ -47,6 +47,13 @@ INSTALLED_APPS = [
 
 AUTH_USER_MODEL = 'user_auth.User'
 
+DJOSER = {
+    'SERIALIZERS': {
+        'user_create': 'user_auth.serializers.CustomUserCreateSerializer',
+        'token': 'user_auth.serializers.CustomTokenSerializer',
+    },
+}
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
