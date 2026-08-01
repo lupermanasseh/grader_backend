@@ -39,20 +39,12 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'user_auth',
-    'rest_framework.authtoken',
-    'djoser',
     'rest_framework',
+    'rest_framework_simplejwt.token_blacklist',
     'corsheaders',
 ]
 
 AUTH_USER_MODEL = 'user_auth.User'
-
-DJOSER = {
-    'SERIALIZERS': {
-        'user_create': 'user_auth.serializers.CustomUserCreateSerializer',
-        'token': 'user_auth.serializers.CustomTokenSerializer',
-    },
-}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -92,7 +84,7 @@ WSGI_APPLICATION = 'gradr.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'gr8dr_db',
+        'NAME': 'gr8dr_jwt',
         'USER': 'postgres',
         'PASSWORD': '79_luper',
         'HOST': 'localhost',
@@ -139,6 +131,11 @@ STATIC_URL = 'static/'
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
     ),  
+}
+
+# for jwt auhentication
+SIMPLE_JWT = {
+   'AUTH_HEADER_TYPES': ('Bearer',),
 }
